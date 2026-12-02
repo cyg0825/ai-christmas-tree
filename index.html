@@ -106,7 +106,7 @@ for(let i=0;i<3200;i++){ // dark inner body + crown tip
   const y=.3+R()*11.8, h=(y-.3)/TREE_HEIGHT, r=surfR(h)*.55*Math.sqrt(R()), a=R()*TAU, g=.18+.12*R();
   push(Math.cos(a)*r,y,Math.sin(a)*r,.02,g*.3,.07*.3,revealU(y),0,1.1);
 }
-// --- gold ribbon (painting swirls / video 2 spiral) ---
+// --- gold ribbon (luminous spiral swirls) ---
 const ribbon=s=>{ const h=s*.93, a=s*5.5*TAU, r=surfR(h)*1.12+.15; return [Math.cos(a)*r, h*TREE_HEIGHT+.35+Math.sin(s*TAU*11)*.12, Math.sin(a)*r]; };
 for(let i=0;i<6500;i++){
   const s=R(), p=ribbon(s), str=(i&1)?0:.13, b=.42+.3*R();
@@ -778,7 +778,7 @@ function frame(now){
   gl.uniform3f(u.uTint,THEME.cur[0],THEME.cur[1],THEME.cur[2]); gl.uniform1f(u.uTintMix,THEME.cur[3]); gl.uniform1f(u.uRainbow,THEME.cur[4]);
   gl.drawArrays(gl.POINTS,0,NP); off(PT); }
   drawEffects(dt);
-  // falling-star leader that draws the spiral (reference video 2)
+  // falling-star leader that draws the spiral
   const fxA=build<1?1:Math.max(0,1-(time-buildEnd())*1.5);
   if(fxA>0){ for(let i=0;i<FXN;i++){ const uu=clamp(build-i*.0035,0,1), p=leader(uu); fxData.set([p[0],p[1],p[2],i===0?60:Math.max(2,16*(1-i/FXN))],i*4); }
     gl.useProgram(FX.p); gl.bindBuffer(gl.ARRAY_BUFFER,bFx); gl.bufferSubData(gl.ARRAY_BUFFER,0,fxData); attr(FX,'aP',bFx,4);
@@ -851,7 +851,7 @@ function clearPhotos(){ focus=null; const t0=time; livePhotos().forEach(o=>o.dyi
   setTimeout(()=>{ for(let i=items.length-1;i>=0;i--){ const o=items[i]; if(o.type===0&&o.dying!==undefined){ gl.deleteTexture(o.tex); items.splice(i,1); } } },700); }
 $('#bClear').addEventListener('click',clearPhotos);
 
-/* ================== hand gestures (reference video 1) ================== */
+/* ================== hand gestures (MediaPipe 21 landmarks) ================== */
 let handOn=false, landmarker=null, video=$('#video'), lmc=$('#lm'), lg=lmc.getContext('2d'), lastVT=-1, gest={k:'',n:0}, pinchOn=false, palmX=null;
 $('#bCam').addEventListener('click',async()=>{
   const b=$('#bCam');
