@@ -12,7 +12,7 @@
 ## ✨ 核心亮点与交互功能
 
 ### 右上角核心交互
-- 🎵 **背景音乐开关**：支持读取同目录下的 `bgm.mp3`，并通过 `Web Audio API (AnalyserNode)` 实时提取低频节拍驱动树顶宝石星脉动（*注：本开源仓库出于版权合规未内置音频文件，可自备 3/4 拍圆舞曲重命名为 `bgm.mp3` 放入根目录即可*）。
+- 🎵 **背景音乐开关**：内置示例配乐 `bgm.mp3`（3/4 拍 72.5 BPM 八音盒圆舞曲），通过 `Web Audio API (AnalyserNode)` 实时提取低频节拍驱动树顶宝石星脉动（也可随时替换为你自己的 `.mp3`）。
 - 🖼 **专属合照上传**：支持一键选择多张本地照片，自动嵌进发光金色相框绕树旋转；树身散开为金色星海时，点击或捏合照片即可拉到眼前放大。
 - 🗑 **一键清空照片**：已挂载照片时自动出现，点击后平滑淡出移除。
 - ✋ **21 点隔空手势魔法**（基于浏览器端 MediaPipe `HandLandmarker`）：
@@ -52,7 +52,6 @@
 git clone https://github.com/ecoai-xing/ai-christmas-tree.git
 cd ai-christmas-tree
 
-# （可选）放入你喜欢的 3/4 拍圣诞配乐并命名为 bgm.mp3
 # 启动本地静态服务器（任选其一）
 python3 -m http.server 8080
 # 或 npx serve .
@@ -70,6 +69,7 @@ python3 -m http.server 8080
 ```text
 ai-christmas-tree/
 ├── index.html       # 核心单文件互动网页源码（已内嵌 3D 舞者骨骼与蝴蝶数据）
+├── bgm.mp3          # 体验示例配乐（72.5 BPM 三四拍八音盒圆舞曲，支持替换为自选音乐）
 ├── PROMPTS.md       # 从零用 AI 生成此页面的完整结构化提示词与参数速查表
 ├── design-sheets/   # 圣诞树油画风格、蝴蝶设计图、男女舞者三视图等视觉参考图
 ├── README.md        # 项目技术文档与使用说明
